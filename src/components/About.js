@@ -19,8 +19,8 @@ export default function About() {
             <Image src="/images/2.png" alt="Career development steps" fill sizes="200px" style={{ objectFit: 'cover' }} />
           </div>
           <div className={styles.badge}>
-            <span className={styles.badgeNum}>10+</span>
-            <span className={styles.badgeTxt}>Years Helping<br />Leaders Grow</span>
+            <span className={styles.badgeNum}>19</span>
+            <span className={styles.badgeTxt}>Years in<br />Action</span>
           </div>
         </div>
 

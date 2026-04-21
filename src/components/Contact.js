@@ -30,7 +30,7 @@ export default function Contact() {
           <div className="sectionIntro sectionIntroLeft">
             <span className={`${styles.label} sectionEyebrow`}>Get Started</span>
             <h2 className={`${styles.title} sectionTitle`}>
-              Your BrightFuture
+              Your Bright Future
               <br />
               <span className={`${styles.accent} sectionAccent`}>Starts Here</span>
             </h2>

@@ -1,10 +1,10 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'BrightFuture | Career Coaching That Transforms Lives',
+  title: 'Bright Future Cornerstone | Growth, Strategy, and Results',
   description:
-    'Expert career coaching to help you land your dream job, accelerate promotions, and build the career you deserve. Trusted by 5,000+ professionals worldwide.',
-  keywords: 'career coaching, career development, job coaching, professional growth, resume coaching',
+    'Bright Future Cornerstone helps clients grow through strategy, planning, and measurable business results.',
+  keywords: 'Bright Future Cornerstone, business growth, investment planning, financial analysis, strategy',
 };
 
 export default function RootLayout({ children }) {

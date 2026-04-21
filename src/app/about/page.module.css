@@ -1,0 +1,120 @@
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(26, 104, 240, 0.08), transparent 32%),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 24%, #f8fbff 100%);
+}
+
+.hero {
+  padding: 8rem 1.5rem 2rem;
+}
+
+.heroInner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.eyebrow,
+.ceoEyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(26, 104, 240, 0.08);
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 1rem;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--navy-dark);
+}
+
+.lead {
+  max-width: 760px;
+  margin-top: 1.25rem;
+  color: var(--gray-600);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.ceoSection {
+  padding: 0 1.5rem 4rem;
+}
+
+.ceoCard {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 60px rgba(7, 26, 62, 0.08);
+}
+
+.ceoImageWrap {
+  position: relative;
+  min-height: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.ceoTitle {
+  margin-top: 1rem;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.04;
+  color: var(--navy-dark);
+}
+
+.ceoRole {
+  margin-top: 0.35rem;
+  color: var(--gray-600);
+  font-weight: 600;
+}
+
+.quote {
+  margin-top: 1.5rem;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--blue);
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: var(--gray-800);
+}
+
+@media (max-width: 900px) {
+  .ceoCard {
+    grid-template-columns: 1fr;
+  }
+
+  .ceoImageWrap {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 7rem;
+  }
+
+  .ceoSection {
+    padding-bottom: 3rem;
+  }
+
+  .ceoCard {
+    padding: 1.3rem;
+    border-radius: 24px;
+  }
+}

@@ -1,25 +1,53 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import styles from './Navbar.module.css';
 
 const navLinks = [
-  { href: '#', label: 'Home' },
-  { href: '#about',    label: 'About Us' },
-  { href: '#services', label: 'Services' },
-  { href: '#results',  label: 'Our Work' },
-  { href: '#contact',  label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About Us' },
+  { href: '/services', label: 'Services' },
+  { href: '/our-work', label: 'Our Work' },
+  { href: '/#contact', label: 'Contact' },
+  { href: '/privacy-policy', label: 'Privacy Policy' },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hash, setHash] = useState('');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(pathname !== '/' || window.scrollY > 40);
+    };
+
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [pathname]);
+
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash);
+
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, [pathname]);
+
+  const isActiveLink = (href) => {
+    if (href === '/') {
+      return pathname === '/' && !hash;
+    }
+
+    if (href.startsWith('/#')) {
+      return pathname === '/' && hash === href.slice(1);
+    }
+
+    return pathname === href;
+  };
 
   return (
     <header className={[styles.nav, scrolled ? styles.scrolled : ''].join(' ')}>
@@ -30,25 +58,31 @@ export default function Navbar() {
               <path d="M12 2L2 22h20L12 2z"/>
             </svg>
           </span>
-          <span className={styles.logoText}>BrightFuture</span>
+          <span className={styles.logoText}>Bright Future Cornerstone</span>
         </Link>
 
         <nav className={[styles.links, open ? styles.linksOpen : ''].join(' ')} aria-label="Main navigation">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className={styles.link} onClick={() => setOpen(false)}>
+            <Link
+              key={l.href}
+              href={l.href}
+              className={[styles.link, isActiveLink(l.href) ? styles.linkActive : ''].join(' ')}
+              onClick={() => setOpen(false)}
+              aria-current={isActiveLink(l.href) ? 'page' : undefined}
+            >
               {l.label}
-            </a>
+            </Link>
           ))}
           
         </nav>
 
         <div className={styles.navCtas}>
-            <a href="#contact" className={styles.navCtaOutline} id="nav-cta-1" onClick={() => setOpen(false)}>
+            <Link href="/services" className={styles.navCtaOutline} id="nav-cta-1" onClick={() => setOpen(false)}>
               Services
-            </a>
-            <a href="#contact" className={styles.navCtaFill} id="nav-cta-2" onClick={() => setOpen(false)}>
+            </Link>
+            <Link href="/#contact" className={styles.navCtaFill} id="nav-cta-2" onClick={() => setOpen(false)}>
               Join Us
-            </a>
+            </Link>
         </div>
 
         <button

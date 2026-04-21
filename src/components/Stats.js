@@ -6,7 +6,7 @@ const stats = [
   { value: 5000, suffix: '+', label: 'Professionals Coached' },
   { value: 94,   suffix: '%', label: 'Land Roles They Love' },
   { value: 3,    suffix: 'x', label: 'Average Salary Increase' },
-  { value: 12,   suffix: '+', label: 'Years of Experience' },
+  { value: 19,   suffix: '', label: 'Years in Action' },
 ];
 
 function useCountUp(target, active, duration = 1800) {

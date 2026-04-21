@@ -2,7 +2,7 @@ import styles from './Testimonials.module.css';
 
 const testimonials = [
   {
-    quote: 'Within 8 weeks I went from stuck in the same role for 3 years to receiving two competing offers, including one with a 40% salary jump. BrightFuture changed everything.',
+    quote: 'Within 8 weeks I went from stuck in the same role for 3 years to receiving two competing offers, including one with a 40% salary jump. Bright Future Cornerstone changed everything.',
     name: 'Sarah M.',
     role: 'Senior Product Manager, FinTech',
     stars: 5,
@@ -48,7 +48,7 @@ export default function Testimonials() {
             <span className={`${styles.accent} sectionAccent`}>Real Breakthroughs.</span>
           </h2>
           <p className={`${styles.body} sectionBody`}>
-            Clients come to BrightFuture for clarity, momentum, and measurable outcomes. These stories show what that support looks like in practice.
+            Clients come to Bright Future Cornerstone for clarity, momentum, and measurable outcomes. These stories show what that support looks like in practice.
           </p>
         </div>
         <div className={styles.grid}>
